@@ -1,9 +1,9 @@
 import json
-from app.ia_client import criar_cliente
+from app.groq_client import GroqClient
 
 class AnalisadorVaga:
     def __init__(self, api_key: str | None = None):
-        self.ia = criar_cliente(api_key=api_key)
+        self.ia = GroqClient(api_key=api_key)
 
     def analisar(self, descricao_vaga: str) -> dict:
         """

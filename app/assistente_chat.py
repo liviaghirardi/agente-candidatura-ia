@@ -7,7 +7,7 @@ import streamlit as st
 from pypdf import PdfReader
 
 from app import analise_rapida
-from app.ia_client import criar_cliente
+from app.groq_client import GroqClient
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA_PROMPTS = RAIZ / "prompts"
@@ -80,7 +80,7 @@ def tem_perfil_local() -> bool:
 
 def cliente_ia():
     """Cria o cliente de IA usando a chave configurada no servidor."""
-    return criar_cliente()
+    return GroqClient()
 
 
 # ---------------------------------------------------------------- contexto

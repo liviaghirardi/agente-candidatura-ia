@@ -1,13 +1,13 @@
 import json
 from pathlib import Path
 
-from app.ia_client import criar_cliente
+from app.groq_client import GroqClient
 
 REGRAS_HONESTIDADE = (Path(__file__).resolve().parent.parent / "prompts" / "regras_honestidade.md").read_text(encoding="utf-8")
 
 class AdaptadorCurriculo:
     def __init__(self, api_key: str | None = None):
-        self.ia = criar_cliente(api_key=api_key)
+        self.ia = GroqClient(api_key=api_key)
 
     def adaptar(self, perfil_json: dict, analise_vaga: dict) -> dict:
         """

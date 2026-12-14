@@ -1,8 +1,8 @@
-from app.ia_client import criar_cliente, provedor_atual
+from app.groq_client import GroqClient
 
 try:
-    print(f"Conectando ao provedor de IA: {provedor_atual()}...")
-    ia = criar_cliente()
+    print("Conectando ao Groq...")
+    ia = GroqClient()
     resposta = ia.gerar_resposta("Responda apenas com: 'Conexão estabelecida com sucesso!'")
     print(resposta.strip())
 except Exception as e:
