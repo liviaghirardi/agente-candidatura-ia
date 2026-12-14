@@ -36,7 +36,7 @@ class GroqClient:
 
         if not self.api_key:
             raise ValueError(
-                "A chave GROQ_API_KEY não foi encontrada no arquivo .env! "
+                "A chave GROQ_API_KEY não foi configurada (no arquivo .env ou nos Secrets do deploy). "
                 "Crie uma grátis em console.groq.com/keys."
             )
 

@@ -70,8 +70,8 @@ def resolver_curriculo(usar_perfil: bool, arquivo, texto: str) -> str:
 
 
 def cliente_ia():
-    """Cria o cliente usando a chave digitada na barra lateral, se houver."""
-    return criar_cliente(api_key=st.session_state.get("ia_api_key") or None)
+    """Cria o cliente de IA usando a chave configurada no servidor."""
+    return criar_cliente()
 
 
 def chave_estado(prefixo: str) -> str:

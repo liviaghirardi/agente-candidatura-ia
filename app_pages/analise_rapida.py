@@ -36,9 +36,8 @@ if enviar:
     else:
         with st.spinner("Analisando vaga e cruzando com o seu perfil profissional..."):
             try:
-                chave = st.session_state.get("ia_api_key") or None
-                analisador = AnalisadorVaga(api_key=chave)
-                adaptador = AdaptadorCurriculo(api_key=chave)
+                analisador = AnalisadorVaga()
+                adaptador = AdaptadorCurriculo()
 
                 analise_vaga = analisador.analisar(descricao_vaga)
                 resultado_adaptacao = adaptador.adaptar({"curriculo": curriculo}, analise_vaga)
