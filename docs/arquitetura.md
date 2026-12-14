@@ -4,7 +4,7 @@
 graph TD
     A[Usuário e Streamlit] -->|Carrega Perfil JSON| B[Módulo Pydantic]
     A -->|Cola Descrição da Vaga| C[Analisador de Vaga]
-    C -->|Prompt e Dados| D[Google Gemini SDK]
+    C -->|Prompt e Dados| D[Groq API (ou Gemini)]
     D -->|JSON Estruturado| E[Adaptador e Verificador]
     E -->|Validação| F[Aprovado?]
     F -->|Não| E

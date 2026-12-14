@@ -1,9 +1,9 @@
 import json
-from app.gemini_client import GeminiClient
+from app.ia_client import criar_cliente
 
 class AdaptadorCurriculo:
     def __init__(self, api_key: str | None = None):
-        self.gemini = GeminiClient(api_key=api_key)
+        self.ia = criar_cliente(api_key=api_key)
 
     def adaptar(self, perfil_json: dict, analise_vaga: dict) -> dict:
         """
@@ -25,7 +25,7 @@ class AdaptadorCurriculo:
         {json.dumps(analise_vaga, ensure_ascii=False)}
         """
 
-        resposta_bruta = self.gemini.gerar_resposta(prompt)
+        resposta_bruta = self.ia.gerar_resposta(prompt)
         resposta_limpa = resposta_bruta.replace("```json", "").replace("```", "").strip()
 
         try:

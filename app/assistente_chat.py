@@ -6,7 +6,7 @@ from pathlib import Path
 import streamlit as st
 from pypdf import PdfReader
 
-from app.gemini_client import GeminiClient
+from app.ia_client import criar_cliente
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA_PROMPTS = RAIZ / "prompts"
@@ -69,9 +69,9 @@ def resolver_curriculo(usar_perfil: bool, arquivo, texto: str) -> str:
     return ""
 
 
-def cliente_gemini() -> GeminiClient:
+def cliente_ia():
     """Cria o cliente usando a chave digitada na barra lateral, se houver."""
-    return GeminiClient(api_key=st.session_state.get("gemini_api_key") or None)
+    return criar_cliente(api_key=st.session_state.get("ia_api_key") or None)
 
 
 def chave_estado(prefixo: str) -> str:
@@ -81,7 +81,7 @@ def chave_estado(prefixo: str) -> str:
 def iniciar_conversa(prefixo: str, mensagem_inicial: str, nome_prompt: str) -> None:
     """Envia o contexto inicial (currículo, vaga etc.) e guarda a primeira resposta."""
     mensagens = [{"role": "user", "content": mensagem_inicial}]
-    resposta = cliente_gemini().conversar(mensagens, carregar_prompt(nome_prompt))
+    resposta = cliente_ia().conversar(mensagens, carregar_prompt(nome_prompt))
     mensagens.append({"role": "assistant", "content": resposta})
     st.session_state[chave_estado(prefixo)] = mensagens
 
@@ -134,7 +134,7 @@ def exibir_conversa(prefixo: str, nome_prompt: str, placeholder: str, sugestoes:
         with st.chat_message("assistant"):
             with st.spinner("Pensando..."):
                 try:
-                    resposta = cliente_gemini().conversar(mensagens, carregar_prompt(nome_prompt))
+                    resposta = cliente_ia().conversar(mensagens, carregar_prompt(nome_prompt))
                 except Exception as e:
                     mensagens.pop()  # descarta a mensagem para a pessoa poder reenviar
                     st.error(str(e), title="Não foi possível responder agora")

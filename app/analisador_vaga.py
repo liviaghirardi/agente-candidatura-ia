@@ -1,9 +1,9 @@
 import json
-from app.gemini_client import GeminiClient
+from app.ia_client import criar_cliente
 
 class AnalisadorVaga:
     def __init__(self, api_key: str | None = None):
-        self.gemini = GeminiClient(api_key=api_key)
+        self.ia = criar_cliente(api_key=api_key)
 
     def analisar(self, descricao_vaga: str) -> dict:
         """
@@ -23,7 +23,7 @@ class AnalisadorVaga:
         {descricao_vaga}
         """
 
-        resposta_bruta = self.gemini.gerar_resposta(prompt)
+        resposta_bruta = self.ia.gerar_resposta(prompt)
         
         # Limpa eventuais marcações de bloco de código markdown que a IA possa retornar
         resposta_limpa = resposta_bruta.replace("```json", "").replace("```", "").strip()
