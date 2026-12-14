@@ -1,0 +1,19 @@
+# Tema no estilo Google, sempre escuro com fundo preto: cantos arredondados e fonte Roboto.
+
+[theme]
+base = "dark"
+font = "Roboto:https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+baseRadius = "full"
+buttonRadius = "full"
+showSidebarBorder = false
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+primaryColor = "#8AB4F8"
+linkColor = "#8AB4F8"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#1F1F1F"
+textColor = "#E8EAED"
+borderColor = "#3C4043"
+blueColor = "#8AB4F8"
+redColor = "#F28B82"
+yellowColor = "#FDD663"
+greenColor = "#81C995"
