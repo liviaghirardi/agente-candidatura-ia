@@ -1,5 +1,9 @@
 import json
+from pathlib import Path
+
 from app.ia_client import criar_cliente
+
+REGRAS_HONESTIDADE = (Path(__file__).resolve().parent.parent / "prompts" / "regras_honestidade.md").read_text(encoding="utf-8")
 
 class AdaptadorCurriculo:
     def __init__(self, api_key: str | None = None):
@@ -23,6 +27,11 @@ class AdaptadorCurriculo:
 
         Análise da Vaga:
         {json.dumps(analise_vaga, ensure_ascii=False)}
+
+        Importante: o resumo_personalizado e os pontos_fortes só podem usar fatos do currículo acima.
+        Requisitos da vaga que o currículo não mostra entram em recomendacoes_melhoria, nunca no resumo.
+
+        {REGRAS_HONESTIDADE}
         """
 
         resposta_bruta = self.ia.gerar_resposta(prompt)

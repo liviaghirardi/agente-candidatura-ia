@@ -10,6 +10,9 @@ load_dotenv()
 # Tempo máximo (em segundos) de cada requisição à API
 TIMEOUT_SEGUNDOS = int(os.getenv("GROQ_TIMEOUT", "60"))
 
+# Temperatura baixa = respostas mais fiéis aos fatos (menos "criatividade" que leva a inventar)
+TEMPERATURA = float(os.getenv("GROQ_TEMPERATURA", "0.3"))
+
 # Códigos de erro em que vale a pena tentar outro modelo
 CODIGOS_TENTAR_PROXIMO = (404, 413, 429, 500, 502, 503, 504)
 
@@ -55,7 +58,9 @@ class GroqClient:
         return [i for i in ids if not any(t in i.lower() for t in TERMOS_NAO_CHAT)]
 
     def _chamar(self, modelo: str, mensagens: list[dict]) -> str:
-        resposta = self.client.chat.completions.create(model=modelo, messages=mensagens)
+        resposta = self.client.chat.completions.create(
+            model=modelo, messages=mensagens, temperature=TEMPERATURA
+        )
         texto = resposta.choices[0].message.content or ""
         # Alguns modelos (ex.: Qwen) devolvem o raciocínio entre <think>...</think>; descartamos essa parte
         return re.sub(r"<think>.*?</think>", "", texto, flags=re.DOTALL).strip()

@@ -49,9 +49,15 @@ ATALHOS = {
 }
 
 
+def regras_honestidade() -> str:
+    """Regras de honestidade comuns a todos os prompts (prompts/regras_honestidade.md)."""
+    return (PASTA_PROMPTS / "regras_honestidade.md").read_text(encoding="utf-8")
+
+
 def carregar_prompt(nome: str) -> str:
-    """Lê um prompt de sistema da pasta `prompts/`."""
-    return (PASTA_PROMPTS / f"{nome}.md").read_text(encoding="utf-8")
+    """Lê um prompt de sistema da pasta `prompts/` e acrescenta as regras de honestidade no final."""
+    prompt = (PASTA_PROMPTS / f"{nome}.md").read_text(encoding="utf-8")
+    return f"{prompt.rstrip()}\n\n{regras_honestidade()}"
 
 
 def ler_pdf(arquivo) -> str:
